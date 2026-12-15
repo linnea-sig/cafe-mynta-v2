@@ -1,0 +1,243 @@
+/* Layout only – colours and fonts come later */
+:root {
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 3rem;
+  --space-xl: 5rem;
+  --max-width: 70rem;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-s) var(--space-m);
+}
+.main-nav ul {
+  display: flex;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Hero */
+.hero-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+.hero-text {
+  padding: var(--space-l) var(--space-m);
+  text-align: center;
+}
+
+/* Cards */
+.features {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+}
+.features h2 { text-align: center; }
+.cards {
+  display: grid;
+  gap: var(--space-m);
+}
+.card { border: 1px solid #CCCCCC; }
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card h3, .card p {
+  padding: 0 var(--space-m);
+}
+.card p {
+  padding-bottom: var(--space-m);
+}
+
+/* Opening hours */
+.about { display: grid; }
+.about img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+.about-text {
+  padding: var(--space-l) var(--space-m);
+}
+.hours {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: var(--space-xs) var(--space-l);
+}
+.hours dd { margin: 0; }
+
+/* Menu and booking pages */
+.page {
+  max-width: 47.5rem;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m) var(--space-xl);
+}
+
+/* Menu */
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #CCCCCC;
+}
+
+/* Form */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+input, select, textarea {
+  padding: 0.75rem;
+}
+.booking-form .button {
+  align-self: flex-start;
+}
+
+/* Footer */
+.site-footer {
+  padding: var(--space-l) var(--space-m);
+  text-align: center;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-m) var(--space-l);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .hero-image { height: 520px; }
+  .hero-text {
+    padding: var(--space-xl) var(--space-l);
+    text-align: left;
+  }
+  .features {
+    padding: var(--space-xl) var(--space-l);
+  }
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .about {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .about img {
+    height: 100%;
+    min-height: 420px;
+  }
+  .about-text {
+    padding: var(--space-xl) var(--space-l);
+  }
+  .field-row { flex-direction: row; }
+}
+
+
+/* Interaction */
+.button {
+  display: inline-block;
+  padding: var(--space-s) var(--space-m);
+  border: 2px solid #333333;
+  background: #FFFFFF;
+  color: #333333;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #EEEEEE;
+}
+
+.button:active {
+  background: #DDDDDD;
+}
+
+.main-nav a {
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible,
+.button:focus-visible {
+  outline: 3px solid #333333;
+  outline-offset: 2px;
+}
+
+.main-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+
+
+/* Form states */
+.booking-form input:focus-visible,
+.booking-form select:focus-visible,
+.booking-form textarea:focus-visible {
+  outline: 3px solid #333333;
+  outline-offset: 2px;
+}
+
+.error {
+  display: none;
+}
+
+input:user-invalid {
+  border: 2px solid #B00020;
+}
+
+select:user-invalid {
+  border: 2px solid #B00020;
+}
+
+input:user-invalid + .error,
+select:user-invalid + .error {
+display: block;
+}

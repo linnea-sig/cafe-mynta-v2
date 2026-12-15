@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boka bord – Café Mynta</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Café Mynta</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Hem</a></li>
+        <li><a href="menu.html">Meny</a></li>
+        <li><a href="booking.html" aria-current="page">Boka bord</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Boka bord</h1>
+    <p class="lead">Vi håller bordet i 15 minuter. Vill du boka för fler än 8 personer? Ring oss.</p>
+
+    <form class="booking-form">
+      <div class="field">
+        <label for="name">Namn</label>
+        <input type="text" id="name" name="name" required>
+        <span class="error">Ange för- och efernamn</span>
+      </div>
+      <div class="field">
+        <label for="email">E-post</label>
+        <input type="email" id="email" name="email" required>
+        <span class="error">Ange email med "@" och ".com" eller liknande</span>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="date">Datum</label>
+          <input type="date" id="date" name="date" required>
+          <span class="error">Ange datum i formen åååå-mm-dd</span>
+        </div>
+        <div class="field">
+          <label for="time">Tid</label>
+          <select id="time" name="time" required>
+            <option value="">Välj tid</option>
+            <option>10.00</option>
+            <option>12.00</option>
+            <option>14.00</option>
+            <option>16.00</option>
+          </select>
+          <span class="error">Välj en tid</span>
+        </div>
+        <div class="field">
+          <label for="guests">Antal personer</label>
+          <input type="number" id="guests" name="guests" required min="1" max="8">
+          <span class="error">Ange antal personer mellan 1-8 stycken</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Meddelande (valfritt)</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+      <button type="submit" class="button">Skicka bokning</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>Café Mynta · Storgatan 12, Malmö · 040-123 45 67</p>
+    <p><a href="mailto:hej@cafemynta.se">hej@cafemynta.se</a></p>
+  </footer>
+</body>
+</html>
