@@ -53,7 +53,7 @@
         <div class="field">
           <label for="guests">Antal personer</label>
           <input type="number" id="guests" name="guests" required min="1" max="8">
-          <span class="error">Ange antal personer mellan 1-8 stycken</span>
+          <span class="error">Ange antal personer mellan 1-8 stycken. Är ni mer än 8? Ring oss!</span>
         </div>
       </div>
       <div class="field">
@@ -61,10 +61,20 @@
         <textarea id="message" name="message" rows="4"></textarea>
       </div>
       <button type="submit" class="button">Skicka bokning</button>
+      <p id="confirmation">Bokningen har skickats!</p>
     </form>
+
   </main>
 
   <footer class="site-footer">
+    <div class="hours-footer">
+      <h4>Öppettider</h4>
+        <dl class="hours">
+          <dt>Måndag–fredag</dt><dd>07.30–18.00</dd>
+          <dt>Lördag</dt><dd>09.00–17.00</dd>
+          <dt>Söndag</dt><dd>10.00–16.00</dd>
+        </dl>
+    </div>
     <p>Café Mynta · Storgatan 12, Malmö · 040-123 45 67</p>
     <p><a href="mailto:hej@cafemynta.se">hej@cafemynta.se</a></p>
   </footer>

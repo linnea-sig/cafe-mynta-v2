@@ -136,6 +136,10 @@ input, select, textarea {
 .site-footer {
   padding: var(--space-l) var(--space-m);
   text-align: center;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* Desktop */
@@ -215,17 +219,19 @@ a:focus-visible,
   text-decoration: underline;
 }
 
-
-
 /* Form states */
 .booking-form input:focus-visible,
 .booking-form select:focus-visible,
 .booking-form textarea:focus-visible {
-  outline: 3px solid #333333;
+  outline: 3px solid #000000;
   outline-offset: 2px;
 }
 
 .error {
+  display: none;
+}
+
+#confirmation {
   display: none;
 }
 
@@ -240,4 +246,8 @@ select:user-invalid {
 input:user-invalid + .error,
 select:user-invalid + .error {
 display: block;
+}
+
+input:user-invalid + #confimation{
+  display: block;
 }
